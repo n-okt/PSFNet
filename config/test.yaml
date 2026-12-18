@@ -1,0 +1,78 @@
+# --- Basic Settings ---
+trainset: "AnyIR"
+cuda: 0
+num_workers: 0
+use_lpips: false
+
+# --- Model & Checkpoint ---
+checkpoint_path: "checkpoint/PSFNet_stage2/last.ckpt"
+num_degs: 5  # Match the number of degradation classes used during training
+stage1_use_streams: 0
+stage1_dim: 32
+stage2_dim: 30
+
+# --- Output ---
+output_path: "./outputs"
+
+# --- Test Datasets ---
+test_datasets:
+  - name: "denoise_15"
+    mode: "synthetic_noise"
+    root: "./datasets/Test/Noise/BSD68"
+    sigma: 15
+    output_subdir: "denoise/15"
+    include_in_avg: false
+
+  - name: "denoise_25"
+    mode: "synthetic_noise"
+    root: "./datasets/Test/Noise/BSD68"
+    sigma: 25
+    output_subdir: "denoise/25"
+    include_in_avg: true
+
+  - name: "denoise_50"
+    mode: "synthetic_noise"
+    root: "./datasets/Test/Noise/BSD68"
+    sigma: 50
+    output_subdir: "denoise/50"
+    include_in_avg: false
+
+  - name: "derain"
+    mode: "paired_dir"
+    root: "./datasets/Test/Rain/Rain100L"
+    input_dir: "input"
+    gt_dir: "target"
+    gt_rule: "split_underscore"
+    include_in_avg: true
+
+  - name: "dehaze"
+    mode: "paired_dir"
+    root: "./datasets/Test/Haze/SOTS"
+    input_dir: "input"
+    gt_dir: "target"
+    gt_rule: "split_underscore_png"
+    include_in_avg: true
+
+  - name: "deblur"
+    mode: "paired_dir"
+    root: "./datasets/Test/Blur/GoPro"
+    input_dir: "input"
+    gt_dir: "target"
+    gt_rule: "same_name"
+    include_in_avg: true
+
+  - name: "enhance"
+    mode: "paired_dir"
+    root: "./datasets/Test/lowlight/LOL"
+    input_dir: "input"
+    gt_dir: "target"
+    gt_rule: "same_name"
+    include_in_avg: true
+
+  - name: "desnow"
+    mode: "paired_dir"
+    root: "./datasets/Test/Snow"
+    input_dir: "input"
+    gt_dir: "target"
+    gt_rule: "same_name"
+    include_in_avg: true

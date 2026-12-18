@@ -1,0 +1,101 @@
+# Degradation classes (Note: classes must be contiguous integers (0, 1, 2, ...))
+degradation_classes:
+  noise: 0
+  rain: 1
+  haze: 2
+  blur: 3
+  lowlight: 4
+  # snow: 5
+
+# Training dataset (editing here alone handles adding/removing tasks and changing repeat factors)
+datasets:
+  - name: "denoise_15"
+    corresponding_deg_class: "noise"
+    mode: "synthetic_noise"   # Online synthesis
+    sigma: 15
+    root: "./datasets/Train/Denoise/"
+    list_file: "./data_dir/noisy/denoise.txt"
+    repeat: 3
+
+  - name: "denoise_25"
+    corresponding_deg_class: "noise"
+    mode: "synthetic_noise"
+    sigma: 25
+    root: "./datasets/Train/Denoise/"
+    list_file: "./data_dir/noisy/denoise.txt"
+    repeat: 3
+
+  - name: "denoise_50"
+    corresponding_deg_class: "noise"
+    mode: "synthetic_noise"
+    sigma: 50
+    root: "./datasets/Train/Denoise/"
+    list_file: "./data_dir/noisy/denoise.txt"
+    repeat: 3
+
+  - name: "derain"
+    corresponding_deg_class: "rain"
+    mode: "rain_txt"          # Loader for custom naming conventions
+    root: "./datasets/Train/Derain/"
+    list_file: "./data_dir/rainy/rainTrain.txt"
+    repeat: 120
+
+  - name: "dehaze"
+    corresponding_deg_class: "haze"
+    mode: "haze_txt"
+    root: "./datasets/Train/Dehaze/"
+    list_file: "./data_dir/hazy/hazy_outside.txt"
+    repeat: 1
+
+  - name: "deblur"
+    corresponding_deg_class: "blur"
+    mode: "paired_dir"        # General-purpose paired directory loader
+    root: "./datasets/Train/Deblur/"
+    input_dir: "blur"
+    gt_dir: "sharp"
+    repeat: 5
+
+  - name: "enhance"
+    corresponding_deg_class: "lowlight"
+    mode: "paired_dir"
+    root: "./datasets/Train/Enhance/"
+    input_dir: "low"
+    gt_dir: "gt"
+    repeat: 20
+
+  # - name: "desnow"
+  #   corresponding_deg_class: "snow"
+  #   mode: "paired_dir"
+  #   root: "./datasets/Train/Desnow/"
+  #   input_dir: "Snow"
+  #   gt_dir: "Gt"
+  #   repeat: 2
+
+
+# --- Checkpoint Paths ---
+checkpoint_dir: "checkpoint/PSFNet_stage1"
+
+# --- Training Parameters ---
+epochs: 1 #100
+batch_size: 32
+lr: 2.0e-4
+patch_size: 128
+num_workers: 16
+num_gpus: 1
+trainset: "AnyIR"
+accumulate_grad_batches: 1
+
+phy_config:
+  blur_k_size: 31
+
+deg_order: [1, 2, 3, 4, 0] # degradation application order for degraded image reconstruction (default: rain -> haze -> blur -> lowlight -> noise)
+deg_tv_loss: [2] # target_ids for calculating total variation loss (default: only haze)
+
+# --- Model ---
+dim: 32
+stage1_use_streams: 1 # Parallelize MoE expert execution. (0: off, 1: on)
+
+# --- Loss Weights ---
+fft_loss_weight: 0.1
+bce_pos_weight: [24.53, 4.05, 1.0, 10.52, 11.48] # Loss weights for each degradation class in BCE loss (adjusted by data ratio).
+level_weight: [0.25, 0.5, 1.0] # Loss weights for each hierarchy level in deep supervision.

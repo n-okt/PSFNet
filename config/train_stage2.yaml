@@ -1,0 +1,92 @@
+# Degradation Classes (Note: classes must be contiguous integers (0, 1, 2, ...))
+degradation_classes:
+  noise: 0
+  rain: 1
+  haze: 2
+  blur: 3
+  lowlight: 4
+  # snow: 5
+
+# Training dataset
+datasets:
+  - name: "denoise_15"
+    corresponding_deg_class: "noise"
+    mode: "synthetic_noise"
+    sigma: 15
+    root: "./datasets/Train/Denoise/"
+    list_file: "./data_dir/noisy/denoise.txt"
+    repeat: 3
+
+  - name: "denoise_25"
+    corresponding_deg_class: "noise"
+    mode: "synthetic_noise"
+    sigma: 25
+    root: "./datasets/Train/Denoise/"
+    list_file: "./data_dir/noisy/denoise.txt"
+    repeat: 3
+
+  - name: "denoise_50"
+    corresponding_deg_class: "noise"
+    mode: "synthetic_noise"
+    sigma: 50
+    root: "./datasets/Train/Denoise/"
+    list_file: "./data_dir/noisy/denoise.txt"
+    repeat: 3
+
+  - name: "derain"
+    corresponding_deg_class: "rain"
+    mode: "rain_txt"
+    root: "./datasets/Train/Derain/"
+    list_file: "./data_dir/rainy/rainTrain.txt"
+    repeat: 120
+
+  - name: "dehaze"
+    corresponding_deg_class: "haze"
+    mode: "haze_txt"
+    root: "./datasets/Train/Dehaze/"
+    list_file: "./data_dir/hazy/hazy_outside.txt"
+    repeat: 1
+
+  - name: "deblur"
+    corresponding_deg_class: "blur"
+    mode: "paired_dir"
+    root: "./datasets/Train/Deblur/"
+    input_dir: "blur"
+    gt_dir: "sharp"
+    repeat: 5
+
+  - name: "enhance"
+    corresponding_deg_class: "lowlight"
+    mode: "paired_dir"
+    root: "./datasets/Train/Enhance/"
+    input_dir: "low"
+    gt_dir: "gt"
+    repeat: 20
+
+  # - name: "desnow"
+  #   corresponding_deg_class: "snow"
+  #   mode: "paired_dir"
+  #   root: "./datasets/Train/Desnow/"
+  #   input_dir: "Snow"
+  #   gt_dir: "Gt"
+  #   repeat: 2
+
+# --- Training Parameters ---
+epochs: 1 #150
+trainset: "AnyIR"
+num_gpus: 1
+batch_size: 16
+accumulate_grad_batches: 2  # BATCH_SIZE * ACCUMULATE_GRAD_BATCHES = 32
+lr: 2.0e-4
+patch_size: 128
+num_workers: 16
+
+# --- Model & Loss ---
+stage1_dim: 32
+stage2_dim: 30
+stage1_use_streams: 0
+fft_loss_weight: 0.1
+
+# --- Checkpoints ---
+checkpoint_dir: "checkpoint/PSFNet_stage2"
+stage1_checkpoint_path: "./checkpoint/PSFNet_stage1/last.ckpt" # Path to the trained Stage 1 checkpoint.
