@@ -1,0 +1,5 @@
+lightning
+timm
+lpips
+scikit-image
+scikit-video

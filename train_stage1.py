@@ -9,7 +9,6 @@ from utils.loss_utils import FFTLoss
 from utils.dataset_utils import AnyIRTrainDataset
 from PSFNet_arch.stage1 import PSFNet_Stage1
 from utils.schedulers import LinearWarmupCosineAnnealingLR
-import wandb
 from utils.load_options import options as opt
 
 os.environ["NCCL_ASYNC_ERROR_HANDLING"] = "1"
@@ -21,7 +20,7 @@ if "SLURM_NTASKS" in os.environ:
     del os.environ["SLURM_JOB_NAME"]
 
 import lightning.pytorch as pl
-from lightning.pytorch.loggers import WandbLogger, TensorBoardLogger
+from lightning.pytorch.loggers import TensorBoardLogger
 from lightning.pytorch.callbacks import ModelCheckpoint
 
 from heads_and_physical_models import register_physical_models
