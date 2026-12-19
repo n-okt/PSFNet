@@ -72,7 +72,7 @@ datasets:
   #   repeat: 2
 
 # --- Training Parameters ---
-epochs: 1 #150
+epochs: 150
 trainset: "AnyIR"
 num_gpus: 1
 batch_size: 16
