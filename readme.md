@@ -6,7 +6,7 @@ This is the official PyTorch implementation of the paper
 
 ## Overall pipeline of PSFNet
 <p align="center">
-  <img src = "./figures/Overall_pipeline.png" alt="Overall pipeline of PSFNet" width="800"> 
+  <img src = "./figures/PSFNet.png" alt="Overall pipeline of PSFNet" width="800"> 
 
 ## :pushpin: Installation
 ```python
